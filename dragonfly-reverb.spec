@@ -164,5 +164,5 @@ MAN_ENTRIES
 %license LICENSE
 
 %changelog
-* Sat Jan 24 2026 Packager <packager@example.com> - 3.2.10-1
-- Use upstream source tarball URL and adjust setup
+* Sat Jan 24 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 3.2.10-1
+- Initial package for Fedora
