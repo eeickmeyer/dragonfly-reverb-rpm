@@ -12,21 +12,18 @@ License:        GPL-3.0-or-later AND GPL-2.0-or-later AND MIT AND OFL-1.1 AND BS
 URL:            https://michaelwillis.github.io/dragonfly-reverb/
 Source0:        https://github.com/michaelwillis/dragonfly-reverb/releases/download/%{version}/dragonfly-reverb-%{version}-src.tar.xz
 
-BuildRequires:  pkgconfig
-BuildRequires:  fftw-devel
-BuildRequires:  mesa-libGL-devel
-BuildRequires:  mesa-libGLU-devel
-BuildRequires:  jack-audio-connection-kit-devel
-BuildRequires:  liblo-devel
-BuildRequires:  libsamplerate-devel
-BuildRequires:  libX11-devel
-BuildRequires:  libXext-devel
-BuildRequires:  libXrandr-devel
+BuildRequires:  pkgconfig(fftw3)
+BuildRequires:  pkgconfig(gl)
+BuildRequires:  pkgconfig(glu)
+BuildRequires:  pkgconfig(jack)
+BuildRequires:  pkgconfig(liblo)
+BuildRequires:  pkgconfig(samplerate)
+BuildRequires:  pkgconfig(x11)
+BuildRequires:  pkgconfig(xext)
+BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
-
-
 
 %description
 Dragonfly Reverb is a bundle of free audio reverb effects:
