@@ -2,11 +2,11 @@ Name:           dragonfly-reverb
 Version:        3.2.10
 Release:        1%{?dist}
 Summary:        Reverb effect plugin bundle
-Requires:       %{name}-standalone
-Requires:       %{name}-lv2
-Requires:       %{name}-vst
-Requires:       %{name}-vst3
-Requires:       %{name}-clap
+Requires:       %{name}-standalone%{?_isa} = %{version}-%{release}
+Requires:       %{name}-lv2%{?_isa} = %{version}-%{release}
+Requires:       %{name}-vst%{?_isa} = %{version}-%{release}
+Requires:       %{name}-vst3%{?_isa} = %{version}-%{release}
+Requires:       %{name}-clap%{?_isa} = %{version}-%{release}
 
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND MIT AND OFL-1.1 AND BSD-3-Clause AND Bitstream-Vera
 URL:            https://michaelwillis.github.io/dragonfly-reverb/
@@ -78,20 +78,14 @@ that support the CLAP plugin format.
 %autosetup -C
 
 %build
-%{__make} SKIP_STRIPPING=true all
-
-%check
-# No upstream test suite; skip tests
-/usr/bin/true
+%make_build SKIP_STRIPPING=true all
 
 %install
-rm -rf %{buildroot}
-%{__rm} -rf %{buildroot}
-%{__mkdir} -p %{buildroot}%{_bindir}
-%{__mkdir} -p %{buildroot}%{_libdir}/lv2
-%{__mkdir} -p %{buildroot}%{_libdir}/vst3
-%{__mkdir} -p %{buildroot}%{_libdir}/lxvst
-%{__mkdir} -p %{buildroot}%{_libdir}/clap
+mkdir -p %{buildroot}%{_bindir}
+mkdir -p %{buildroot}%{_libdir}/lv2
+mkdir -p %{buildroot}%{_libdir}/vst3
+mkdir -p %{buildroot}%{_libdir}/lxvst
+mkdir -p %{buildroot}%{_libdir}/clap
 
 # Generate minimal manpages from 'filename|description' entries.
 # Use a line-oriented loop to preserve spaces in descriptions.
@@ -119,18 +113,18 @@ DragonflyRoomReverb|stereo-to-stereo room reverb (standalone GUI)
 MAN_ENTRIES
 
 # Move built binaries into the buildroot; tolerate missing files.
-%{__mv} -f bin/DragonflyEarlyReflections %{buildroot}%{_bindir}/
-%{__mv} -f bin/DragonflyHallReverb %{buildroot}%{_bindir}/
-%{__mv} -f bin/DragonflyPlateReverb %{buildroot}%{_bindir}/
-%{__mv} -f bin/DragonflyRoomReverb %{buildroot}%{_bindir}/
-%{__mv} -f bin/Dragonfly*.lv2 %{buildroot}%{_libdir}/lv2/
-%{__mv} -f bin/Dragonfly*-vst.so %{buildroot}%{_libdir}/lxvst/
-%{__mv} -f bin/Dragonfly*.vst3 %{buildroot}%{_libdir}/vst3/
-%{__mv} -f bin/Dragonfly*.clap %{buildroot}%{_libdir}/clap/
+mv -f bin/DragonflyEarlyReflections %{buildroot}%{_bindir}/
+mv -f bin/DragonflyHallReverb %{buildroot}%{_bindir}/
+mv -f bin/DragonflyPlateReverb %{buildroot}%{_bindir}/
+mv -f bin/DragonflyRoomReverb %{buildroot}%{_bindir}/
+mv -f bin/Dragonfly*.lv2 %{buildroot}%{_libdir}/lv2/
+mv -f bin/Dragonfly*-vst.so %{buildroot}%{_libdir}/lxvst/
+mv -f bin/Dragonfly*.vst3 %{buildroot}%{_libdir}/vst3/
+mv -f bin/Dragonfly*.clap %{buildroot}%{_libdir}/clap/
 
 # Install manpages
-%{__mkdir} -p %{buildroot}%{_mandir}/man1
-%{__cp} -a man/*.1 %{buildroot}%{_mandir}/man1/
+mkdir -p %{buildroot}%{_mandir}/man1
+cp -a man/*.1 %{buildroot}%{_mandir}/man1/
 
 %files standalone
 %{_bindir}/DragonflyEarlyReflections
