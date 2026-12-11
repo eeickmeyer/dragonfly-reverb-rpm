@@ -158,5 +158,5 @@ cp -a man/*.1 %{buildroot}%{_mandir}/man1/
 %license LICENSE
 
 %changelog
-* Sat Jan 24 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 3.2.10-1
+* Sat Dec 11 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 3.2.10-1
 - Initial package for Fedora
