@@ -8,7 +8,10 @@ Requires:       %{name}-vst%{?_isa} = %{version}-%{release}
 Requires:       %{name}-vst3%{?_isa} = %{version}-%{release}
 Requires:       %{name}-clap%{?_isa} = %{version}-%{release}
 
-License:        GPL-3.0-or-later AND GPL-2.0-or-later AND MIT AND OFL-1.1 AND BSD-3-Clause AND Bitstream-Vera
+# Dragonfly is GPL-3.0-or-later; Freeverb is GPL-2.0-or-later; DPF/Pugl are
+# ISC; KISS FFT and the VST2 wrapper are BSD-3-Clause; NanoVG is Zlib.
+# The bundled font and format support code also carry the licenses below.
+License:        GPL-3.0-or-later AND GPL-2.0-or-later AND MIT AND OFL-1.1 AND BSD-3-Clause AND Bitstream-Vera AND ISC AND CC0-1.0 AND Zlib AND MIT-Khronos-old AND (MIT OR Unlicense)
 URL:            https://michaelwillis.github.io/dragonfly-reverb/
 Source0:        https://github.com/michaelwillis/dragonfly-reverb/releases/download/%{version}/dragonfly-reverb-%{version}-src.tar.xz
 
@@ -21,6 +24,7 @@ BuildRequires:  pkgconfig(samplerate)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(xrandr)
+BuildRequires:  desktop-file-utils
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
@@ -86,6 +90,7 @@ mkdir -p %{buildroot}%{_libdir}/lv2
 mkdir -p %{buildroot}%{_libdir}/vst3
 mkdir -p %{buildroot}%{_libdir}/lxvst
 mkdir -p %{buildroot}%{_libdir}/clap
+mkdir -p %{buildroot}%{_datadir}/applications
 
 # Generate minimal manpages from 'filename|description' entries.
 # Use a line-oriented loop to preserve spaces in descriptions.
@@ -112,6 +117,53 @@ DragonflyPlateReverb|mono-to-stereo plate reverb (standalone GUI)
 DragonflyRoomReverb|stereo-to-stereo room reverb (standalone GUI)
 MAN_ENTRIES
 
+# Install desktop launchers for the standalone applications.
+cat > %{buildroot}%{_datadir}/applications/dragonfly-early-reflections.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Dragonfly Early Reflections
+Comment=Standalone stereo-to-stereo early reflections reverb
+Exec=DragonflyEarlyReflections
+TryExec=DragonflyEarlyReflections
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;
+EOF
+cat > %{buildroot}%{_datadir}/applications/dragonfly-hall-reverb.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Dragonfly Hall Reverb
+Comment=Standalone stereo-to-stereo hall reverb
+Exec=DragonflyHallReverb
+TryExec=DragonflyHallReverb
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;
+EOF
+cat > %{buildroot}%{_datadir}/applications/dragonfly-plate-reverb.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Dragonfly Plate Reverb
+Comment=Standalone mono-to-stereo plate reverb
+Exec=DragonflyPlateReverb
+TryExec=DragonflyPlateReverb
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;
+EOF
+cat > %{buildroot}%{_datadir}/applications/dragonfly-room-reverb.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Dragonfly Room Reverb
+Comment=Standalone stereo-to-stereo room reverb
+Exec=DragonflyRoomReverb
+TryExec=DragonflyRoomReverb
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;
+EOF
+desktop-file-validate %{buildroot}%{_datadir}/applications/dragonfly-*.desktop
+
 # Move built binaries into the buildroot; tolerate missing files.
 mv -f bin/DragonflyEarlyReflections %{buildroot}%{_bindir}/
 mv -f bin/DragonflyHallReverb %{buildroot}%{_bindir}/
@@ -131,31 +183,53 @@ cp -a man/*.1 %{buildroot}%{_mandir}/man1/
 %{_bindir}/DragonflyHallReverb
 %{_bindir}/DragonflyPlateReverb
 %{_bindir}/DragonflyRoomReverb
+%{_datadir}/applications/dragonfly-*.desktop
 %{_mandir}/man1/DragonflyEarlyReflections.1*
 %{_mandir}/man1/DragonflyHallReverb.1*
 %{_mandir}/man1/DragonflyPlateReverb.1*
 %{_mandir}/man1/DragonflyRoomReverb.1*
-
+%license LICENSE dpf/LICENSE common/freeverb/COPYING common/kiss_fft/COPYING.txt
+%license dpf/dgl/src/nanovg/LICENSE.txt dpf/dgl/src/pugl-upstream/COPYING
+%license dpf/dgl/src/pugl-upstream/LICENSES/ISC.txt dpf/dgl/src/pugl-upstream/LICENSES/MIT.txt dpf/dgl/src/pugl-upstream/LICENSES/CC0-1.0.txt
+%license dpf/distrho/src/jackbridge/rtaudio/LICENSE dpf/distrho/src/jackbridge/rtmidi/LICENSE
+%license common/bitstream_vera_sans/COPYRIGHT.TXT dpf/dgl/src/resources/LICENSE-DejaVuSans.ttf.txt docs/fonts/OFL.txt
 
 %files lv2
+%dir %{_libdir}/lv2
 %{_libdir}/lv2/Dragonfly*.lv2
 %doc README.md
-%license LICENSE
+%license LICENSE dpf/LICENSE common/freeverb/COPYING common/kiss_fft/COPYING.txt
+%license dpf/dgl/src/nanovg/LICENSE.txt dpf/dgl/src/pugl-upstream/COPYING
+%license dpf/dgl/src/pugl-upstream/LICENSES/ISC.txt dpf/dgl/src/pugl-upstream/LICENSES/MIT.txt dpf/dgl/src/pugl-upstream/LICENSES/CC0-1.0.txt
+%license common/bitstream_vera_sans/COPYRIGHT.TXT dpf/dgl/src/resources/LICENSE-DejaVuSans.ttf.txt docs/fonts/OFL.txt
 
 %files vst
+%dir %{_libdir}/lxvst
 %{_libdir}/lxvst/Dragonfly*-vst.so
 %doc README.md
-%license LICENSE
+%license LICENSE dpf/LICENSE common/freeverb/COPYING common/kiss_fft/COPYING.txt
+%license dpf/dgl/src/nanovg/LICENSE.txt dpf/dgl/src/pugl-upstream/COPYING
+%license dpf/dgl/src/pugl-upstream/LICENSES/ISC.txt dpf/dgl/src/pugl-upstream/LICENSES/MIT.txt dpf/dgl/src/pugl-upstream/LICENSES/CC0-1.0.txt
+%license common/bitstream_vera_sans/COPYRIGHT.TXT dpf/dgl/src/resources/LICENSE-DejaVuSans.ttf.txt docs/fonts/OFL.txt
+%license dpf/distrho/src/xaymar-vst2/LICENSE
 
 %files vst3
+%dir %{_libdir}/vst3
 %{_libdir}/vst3/Dragonfly*.vst3
 %doc README.md
-%license LICENSE
+%license LICENSE dpf/LICENSE common/freeverb/COPYING common/kiss_fft/COPYING.txt
+%license dpf/dgl/src/nanovg/LICENSE.txt dpf/dgl/src/pugl-upstream/COPYING
+%license dpf/dgl/src/pugl-upstream/LICENSES/ISC.txt dpf/dgl/src/pugl-upstream/LICENSES/MIT.txt dpf/dgl/src/pugl-upstream/LICENSES/CC0-1.0.txt
+%license common/bitstream_vera_sans/COPYRIGHT.TXT dpf/dgl/src/resources/LICENSE-DejaVuSans.ttf.txt docs/fonts/OFL.txt
 
 %files clap
+%dir %{_libdir}/clap
 %{_libdir}/clap/Dragonfly*.clap
 %doc README.md
-%license LICENSE
+%license LICENSE dpf/LICENSE common/freeverb/COPYING common/kiss_fft/COPYING.txt
+%license dpf/dgl/src/nanovg/LICENSE.txt dpf/dgl/src/pugl-upstream/COPYING
+%license dpf/dgl/src/pugl-upstream/LICENSES/ISC.txt dpf/dgl/src/pugl-upstream/LICENSES/MIT.txt dpf/dgl/src/pugl-upstream/LICENSES/CC0-1.0.txt
+%license common/bitstream_vera_sans/COPYRIGHT.TXT dpf/dgl/src/resources/LICENSE-DejaVuSans.ttf.txt docs/fonts/OFL.txt
 
 %changelog
 * Fri Dec 11 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 3.2.10-1
