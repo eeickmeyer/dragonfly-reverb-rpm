@@ -80,6 +80,7 @@ that support the CLAP plugin format.
 
 %prep
 %autosetup -C
+chmod 0644 common/bitstream_vera_sans/COPYRIGHT.TXT docs/fonts/OFL.txt
 
 %build
 %make_build SKIP_STRIPPING=true all
